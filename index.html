@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Offer UPI Payment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 350px;
+      text-align: center;
+    }
+    .offer-circle {
+      width: 120px;
+      height: 120px;
+      background: #ff4500;
+      border-radius: 50%;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 18px;
+      margin: 0 auto 20px;
+      animation: bounce 1.5s infinite ease-in-out;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    p {
+      color:#4b5563;
+      font-size:14px;
+      margin-bottom:10px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 8px 0;
+      width: 90%;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      font-size: 16px;
+      outline: none;
+    }
+    button {
+      background:#3b82f6;
+      color:white;
+      border:none;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    button:hover {
+      background:#2563eb;
+    }
+    #msg {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="offer-circle">Special Offer</div>
+    <p>Download & Register Compulsory to Receive Payment</p>
+    <p>Submit your UPI carefully — don’t try multiple times. If you’re lucky, payment is instant!</p>
+
+    <!-- UPI ID -->
+    <input type="text" id="upi" placeholder="Enter Your UPI ID">
+
+    <!-- Pay Button -->
+    <a id="payLink" target="_blank">
+      <button type="button">Pay Now</button>
+    </a>
+
+    <!-- Transaction ID -->
+    <input type="text" id="txn" placeholder="Enter Transaction ID">
+
+    <!-- Submit Button -->
+    <button onclick="redirectNow()">Submit</button>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    // === CONFIGURATION ===
+    const YOUR_UPI_ID = "yourupi@upi";      // Apna UPI ID yaha daalo
+    const AMOUNT = 50;                      // Amount INR
+    const REDIRECT_URL = "https://invite.yk177.com/?code=T850RNZ"; // Tumhara refer link
+
+    // Set UPI Payment Link
+    document.getElementById('payLink').href =
+      `upi://pay?pa=${YOUR_UPI_ID}&pn=SpecialOffer&am=${AMOUNT}&cu=INR`;
+
+    // Redirect Function
+    function redirectNow() {
+      const upi = document.getElementById('upi').value.trim();
+      const txn = document.getElementById('txn').value.trim();
+
+      // Validation
+      if (!upi || !txn) {
+        document.getElementById('msg').innerText = "All fields are required!";
+        document.getElementById('msg').style.color = "red";
+        return;
+      }
+
+      // UPI check (@ required)
+      if (!upi.includes("@")) {
+        document.getElementById('msg').innerText = "Invalid UPI ID!";
+        document.getElementById('msg').style.color = "red";
+        return;
+      }
+
+      // Show processing
+      document.getElementById('msg').innerText = "Processing...";
+      document.getElementById('msg').style.color = "orange";
+
+      // Redirect after 2 seconds
+      setTimeout(() => {
+        window.location.href = REDIRECT_URL;
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
